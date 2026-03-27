@@ -1,0 +1,59 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Web\ClientWebController;
+use App\Http\Controllers\Web\DashboardController;
+use App\Http\Controllers\Web\MovementNoteWebController;
+use App\Http\Controllers\Web\ProductWebController;
+use App\Http\Controllers\Web\ShipmentWebController;
+use App\Http\Controllers\Web\UserWebController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware('guest')->group(function (): void {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+});
+
+Route::middleware('auth')->group(function (): void {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    Route::get('/', DashboardController::class)->name('web.dashboard');
+
+    Route::prefix('clientes')->name('web.clients.')->group(function (): void {
+        Route::get('/', [ClientWebController::class, 'index'])->name('index');
+        Route::get('/crear', [ClientWebController::class, 'create'])->name('create');
+        Route::post('/', [ClientWebController::class, 'store'])->name('store');
+        Route::get('/{client}', [ClientWebController::class, 'show'])->name('show');
+        Route::get('/{client}/editar', [ClientWebController::class, 'edit'])->name('edit');
+        Route::put('/{client}', [ClientWebController::class, 'update'])->name('update');
+        Route::delete('/{client}', [ClientWebController::class, 'destroy'])->name('destroy');
+        Route::post('/{clientId}/movimientos', [MovementNoteWebController::class, 'store'])->name('notes.store');
+    });
+
+    Route::prefix('inventario')->name('web.products.')->group(function (): void {
+        Route::get('/', [ProductWebController::class, 'index'])->name('index');
+        Route::get('/crear', [ProductWebController::class, 'create'])->name('create');
+        Route::post('/', [ProductWebController::class, 'store'])->name('store');
+        Route::get('/{product}/editar', [ProductWebController::class, 'edit'])->name('edit');
+        Route::put('/{product}', [ProductWebController::class, 'update'])->name('update');
+        Route::delete('/{product}', [ProductWebController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('envios')->name('web.shipments.')->group(function (): void {
+        Route::get('/', [ShipmentWebController::class, 'index'])->name('index');
+        Route::get('/crear', [ShipmentWebController::class, 'create'])->name('create');
+        Route::post('/', [ShipmentWebController::class, 'store'])->name('store');
+        Route::get('/{shipment}/imprimir', [ShipmentWebController::class, 'print'])->name('print');
+        Route::get('/{shipment}', [ShipmentWebController::class, 'show'])->name('show');
+        Route::middleware('admin')->delete('/{shipment}', [ShipmentWebController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('admin')->prefix('usuarios')->name('web.users.')->group(function (): void {
+        Route::get('/', [UserWebController::class, 'index'])->name('index');
+        Route::get('/crear', [UserWebController::class, 'create'])->name('create');
+        Route::post('/', [UserWebController::class, 'store'])->name('store');
+        Route::get('/{user}/editar', [UserWebController::class, 'edit'])->name('edit');
+        Route::put('/{user}', [UserWebController::class, 'update'])->name('update');
+        Route::delete('/{user}', [UserWebController::class, 'destroy'])->name('destroy');
+    });
+});
