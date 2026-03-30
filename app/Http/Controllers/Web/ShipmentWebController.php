@@ -12,6 +12,7 @@ use App\Modules\Envios\Services\InsufficientStockException;
 use App\Modules\Envios\Services\ShipmentService;
 use App\Modules\Inventario\Models\Product;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class ShipmentWebController extends Controller
@@ -23,7 +24,7 @@ class ShipmentWebController extends Controller
     public function index(): View
     {
         return view('shipments.index', [
-            'shipments' => $this->shipmentService->paginate(20),
+            'shipments' => $this->shipmentService->paginate(100),
         ]);
     }
 
@@ -54,6 +55,7 @@ class ShipmentWebController extends Controller
         try {
             $shipment = $this->shipmentService->create(new CreateShipmentData(
                 clientId: $safe->input('client_id') !== null && $safe->input('client_id') !== '' ? (int) $safe->input('client_id') : null,
+                userId: Auth::id(),
                 remarks: $safe->input('remarks'),
                 sentAt: $safe->input('sent_at', now()->toDateTimeString()),
                 items: $items,

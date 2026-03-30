@@ -12,8 +12,13 @@
     </div>
 
     <section class="card" style="margin-top:1rem;">
+        <p class="muted" style="margin: 0 0 0.3rem;">Balance total por cobrar</p>
+        <h2 style="margin: 0; font-size: clamp(1.4rem, 2.8vw, 2rem); color: #b91c1c;">${{ number_format($totalBalance, 2) }}</h2>
+    </section>
+
+    <section class="card" style="margin-top:1rem;">
         <div class="table-wrap table-responsive">
-        <table>
+        <table id="clientsTable" class="table table-striped dt-responsive nowrap">
             <thead>
             <tr>
                 <th>Nombre</th>
@@ -48,7 +53,22 @@
             </tbody>
         </table>
         </div>
-
-        @include('partials.pagination', ['paginator' => $clients])
     </section>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        $('#clientsTable').DataTable({
+            language: {
+                "url": "//cdn.datatables.net/plug-ins/1.13.7/i18n/es-ES.json"
+            },
+            pageLength: 25,
+            order: [[0, 'asc']],
+            columnDefs: [
+                { orderable: false, targets: 4 }
+            ]
+        });
+    });
+</script>
+@endpush

@@ -20,7 +20,8 @@ class ClientWebController extends Controller
     public function index(): View
     {
         return view('clients.index', [
-            'clients' => $this->clientService->paginate(20),
+            'clients' => $this->clientService->paginate(100),
+            'totalBalance' => $this->clientService->totalBalance(),
         ]);
     }
 

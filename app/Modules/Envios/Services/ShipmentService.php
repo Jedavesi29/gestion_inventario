@@ -75,6 +75,7 @@ class ShipmentService
             $shipment = $this->shipmentRepository->create([
                 'ticket_number' => $this->generateTicketNumber(),
                 'client_id' => $data->clientId,
+                'user_id' => $data->userId,
                 'sent_at' => $data->sentAt,
                 'total_items' => $totalItems,
                 'remarks' => $data->remarks,

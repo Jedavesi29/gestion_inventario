@@ -8,8 +8,9 @@ use App\Modules\Inventario\Models\Product;
 use App\Modules\Inventario\Requests\StoreProductRequest;
 use App\Modules\Inventario\Requests\UpdateProductRequest;
 use App\Modules\Inventario\Services\ProductService;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -23,7 +24,7 @@ class ProductWebController extends Controller
     public function index(): View
     {
         return view('products.index', [
-            'products' => $this->productService->paginate(20),
+            'products' => $this->productService->paginate(100),
         ]);
     }
 
@@ -80,6 +81,17 @@ class ProductWebController extends Controller
         $this->productService->delete($product);
 
         return redirect()->route('web.products.index')->with('success', 'Producto eliminado correctamente.');
+    }
+
+    public function addStock(Request $request, Product $product): RedirectResponse
+    {
+        $request->validate([
+            'quantity' => ['required', 'numeric', 'min:0.01'],
+        ]);
+
+        $this->productService->addStock($product, (float) $request->input('quantity'));
+
+        return redirect()->route('web.products.index')->with('success', "Se agregaron {$request->input('quantity')} unidades a '{$product->name}'.");
     }
 
     private function storeImage(?UploadedFile $file): ?string

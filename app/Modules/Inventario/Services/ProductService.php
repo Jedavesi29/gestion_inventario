@@ -37,4 +37,11 @@ class ProductService
     {
         $this->productRepository->delete($product);
     }
+
+    public function addStock(Product $product, float $quantity): Product
+    {
+        $product->increment('quantity', $quantity);
+
+        return $product->refresh();
+    }
 }

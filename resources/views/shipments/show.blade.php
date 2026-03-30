@@ -4,7 +4,7 @@
 
 @section('content')
     <h1>Ticket {{ $shipment->ticket_number }}</h1>
-    <p class="muted">Fecha: {{ $shipment->sent_at?->format('Y-m-d H:i') }} | Cliente: {{ $shipment->client?->name ?: 'Sin cliente' }}</p>
+    <p class="muted">Fecha: {{ $shipment->sent_at?->format('Y-m-d H:i') }} | Cliente: {{ $shipment->client?->name ?: 'Sin cliente' }} | Registrado por: {{ $shipment->user?->name ?: 'Desconocido' }}</p>
 
     <section class="card" style="margin-top:1rem;">
         <h2>Detalle del envio</h2>
@@ -39,7 +39,7 @@
 
         <div class="actions" style="margin-top:1rem;">
             <a class="btn btn-secondary" href="{{ route('web.shipments.index') }}">Volver a tickets</a>
-            <a class="btn btn-primary" href="{{ route('web.shipments.print', $shipment) }}" target="_blank" rel="noopener">Imprimir ticket 80mm</a>
+            <a class="btn btn-primary" href="{{ route('web.shipments.print', $shipment) }}" target="_blank" rel="noopener">Imprimir</a>
             <a class="btn btn-primary" href="{{ route('web.shipments.create') }}">Nuevo envio</a>
         </div>
     </section>

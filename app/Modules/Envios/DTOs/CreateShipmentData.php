@@ -9,6 +9,7 @@ class CreateShipmentData
      */
     public function __construct(
         public readonly ?int $clientId,
+        public readonly ?int $userId,
         public readonly ?string $remarks,
         public readonly string $sentAt,
         public readonly array $items,

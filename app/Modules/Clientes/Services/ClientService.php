@@ -18,6 +18,11 @@ class ClientService
         return $this->clientRepository->paginate($perPage);
     }
 
+    public function totalBalance(): float
+    {
+        return $this->clientRepository->totalBalance();
+    }
+
     public function findOrFail(int $id): Client
     {
         return $this->clientRepository->findOrFail($id);

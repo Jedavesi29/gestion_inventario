@@ -2,6 +2,7 @@
 
 namespace App\Modules\Envios\Models;
 
+use App\Models\User;
 use App\Modules\Clientes\Models\Client;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +16,7 @@ class Shipment extends Model
     protected $fillable = [
         'ticket_number',
         'client_id',
+        'user_id',
         'sent_at',
         'total_items',
         'remarks',
@@ -30,6 +32,11 @@ class Shipment extends Model
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function items(): HasMany

@@ -1,64 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ticket {{ $shipment->ticket_number }}</title>
+    <title>Envio {{ $shipment->ticket_number }}</title>
     <style>
         @page {
-            size: 80mm auto;
-            margin: 3mm;
-        }
-
-        * {
-            box-sizing: border-box;
+            size: letter;
+            margin: 12mm;
         }
 
         body {
-            margin: 0;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 12px;
-            color: #000;
-            width: 74mm;
+            margin: 20px;
+            font-family: Arial, sans-serif;
+            color: #111827;
         }
 
-        .ticket {
-            width: 100%;
+        h1, h2 {
+            margin: 0 0 10px;
         }
 
-        .center {
-            text-align: center;
-        }
-
-        .line {
-            border-top: 1px dashed #000;
-            margin: 6px 0;
-        }
-
-        .meta p,
-        .footer p {
-            margin: 2px 0;
+        .meta {
+            margin-bottom: 16px;
+            color: #4b5563;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
+            margin-top: 12px;
         }
 
-        th,
-        td {
-            padding: 2px 0;
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 8px;
             text-align: left;
-            vertical-align: top;
-            word-break: break-word;
         }
 
-        th:nth-child(2),
-        td:nth-child(2),
-        th:nth-child(3),
-        td:nth-child(3) {
-            text-align: right;
-            white-space: nowrap;
+        th {
+            background: #f3f4f6;
+        }
+
+        .totals {
+            margin-top: 14px;
+            font-size: 18px;
+            font-weight: bold;
         }
 
         .actions {
@@ -69,9 +54,9 @@
         }
 
         .btn {
-            border: 1px solid #111;
+            border: 1px solid #d1d5db;
             background: #fff;
-            color: #111;
+            color: #111827;
             text-decoration: none;
             padding: 4px 8px;
             font-size: 12px;
@@ -86,27 +71,14 @@
     </style>
 </head>
 <body>
-<div class="ticket">
-    <div class="center">
-        <strong>GESTION INVENTARIO</strong>
-        <p>Ticket de envio</p>
-    </div>
-
-    <div class="line"></div>
-
-    <div class="meta">
-        <p><strong>Ticket:</strong> {{ $shipment->ticket_number }}</p>
-        <p><strong>Fecha:</strong> {{ $shipment->sent_at?->format('Y-m-d H:i') }}</p>
-        <p><strong>Cliente:</strong> {{ $shipment->client?->name ?: 'Sin cliente' }}</p>
-    </div>
-
-    <div class="line"></div>
+    <h1>Envio {{ $shipment->ticket_number }}</h1>
+    <p class="meta">Fecha: {{ $shipment->sent_at?->format('Y-m-d H:i') }} | Cliente: {{ $shipment->client?->name ?: 'Sin cliente' }} | Registrado por: {{ $shipment->user?->name ?: 'Desconocido' }}</p>
 
     <table>
         <thead>
         <tr>
             <th>Producto</th>
-            <th>Cant.</th>
+            <th>Cantidad</th>
             <th>Unidad</th>
         </tr>
         </thead>
@@ -121,28 +93,19 @@
         </tbody>
     </table>
 
-    <div class="line"></div>
+    <div class="totals">Total enviado: {{ number_format((float) $shipment->items->sum('quantity'), 2) }}</div>
+    @if ($shipment->remarks)
+        <p style="margin-top: 10px;"><strong>Observaciones:</strong> {{ $shipment->remarks }}</p>
+    @endif
 
-    <div class="meta">
-        <p><strong>Productos:</strong> {{ $shipment->total_items }}</p>
-        <p><strong>Total enviado:</strong> {{ number_format((float) $shipment->items->sum('quantity'), 2) }}</p>
-        @if ($shipment->remarks)
-            <p><strong>Obs.:</strong> {{ $shipment->remarks }}</p>
-        @endif
-    </div>
-
-    <div class="line"></div>
-
-    <div class="footer center">
-        <p>Gracias por su gestion</p>
-        <p>{{ now()->format('Y-m-d H:i:s') }}</p>
+    <div style="margin-top: 14px; color: #4b5563; font-size: 12px;">
+        Impreso: {{ now()->format('Y-m-d H:i:s') }}
     </div>
 
     <div class="actions">
         <button class="btn" onclick="window.print()">Imprimir</button>
         <a class="btn" href="{{ route('web.shipments.show', $shipment) }}">Volver</a>
     </div>
-</div>
 
 <script>
     window.addEventListener('load', () => {

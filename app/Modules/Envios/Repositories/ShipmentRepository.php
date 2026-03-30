@@ -10,14 +10,14 @@ class ShipmentRepository
     public function paginate(int $perPage = 20): LengthAwarePaginator
     {
         return Shipment::query()
-            ->with(['client', 'items'])
+            ->with(['client', 'user', 'items'])
             ->latest('sent_at')
             ->paginate($perPage);
     }
 
     public function findOrFail(int $id): Shipment
     {
-        return Shipment::query()->with(['client', 'items.product'])->findOrFail($id);
+        return Shipment::query()->with(['client', 'user', 'items.product'])->findOrFail($id);
     }
 
     public function create(array $attributes): Shipment

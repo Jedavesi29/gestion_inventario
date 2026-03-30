@@ -183,12 +183,56 @@
             border-radius: 12px;
             border: 1px solid var(--line);
             background: #fff;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .filter-form {
+            width: 100%;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: 2.4fr 1fr 1fr auto auto;
+            gap: 0.6rem;
+            align-items: end;
+        }
+
+        .filter-grid.single {
+            grid-template-columns: 1fr auto auto;
+        }
+
+        .filter-group label {
+            margin-bottom: 0.2rem;
+        }
+
+        .table-title-meta {
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.2rem 0.1rem;
         }
 
         .table-wrap table {
             border-radius: 0;
             border: none;
             min-width: 680px;
+        }
+
+        .table-wrap tbody tr:nth-child(even) {
+            background: #fcfcfd;
+        }
+
+        .table-wrap tbody tr:hover {
+            background: #f0fdfa;
         }
 
         th, td {
@@ -326,6 +370,11 @@
                 padding-top: 0.25rem;
             }
 
+            .filter-grid,
+            .filter-grid.single {
+                grid-template-columns: 1fr;
+            }
+
             .pagination-meta {
                 width: 100%;
                 font-size: 0.8rem;
@@ -391,6 +440,7 @@
             }
         }
     </style>
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
 </head>
 <body>
 <header class="topbar">
@@ -407,6 +457,8 @@
                 <a href="{{ route('web.clients.index') }}">Clientes</a>
                 <a href="{{ route('web.products.index') }}">Inventario</a>
                 <a href="{{ route('web.shipments.index') }}">Envios y Tickets</a>
+                <a href="{{ route('web.invoices.index') }}">Facturacion</a>
+                <a href="{{ route('web.egresos.index') }}">Egresos</a>
                 @if (auth()->user()?->isAdmin())
                     <a href="{{ route('web.users.index') }}">Usuarios</a>
                 @endif
@@ -455,6 +507,9 @@
         });
     })();
 </script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 @stack('scripts')
 </body>
 </html>

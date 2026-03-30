@@ -3,11 +3,15 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Web\ClientWebController;
 use App\Http\Controllers\Web\DashboardController;
+use App\Http\Controllers\Web\EgresoWebController;
+use App\Http\Controllers\Web\InvoiceWebController;
 use App\Http\Controllers\Web\MovementNoteWebController;
 use App\Http\Controllers\Web\ProductWebController;
 use App\Http\Controllers\Web\ShipmentWebController;
 use App\Http\Controllers\Web\UserWebController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/facturas/validar/{hash}', [InvoiceWebController::class, 'validatePublic'])->name('web.invoices.validate');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
@@ -37,6 +41,7 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/{product}/editar', [ProductWebController::class, 'edit'])->name('edit');
         Route::put('/{product}', [ProductWebController::class, 'update'])->name('update');
         Route::delete('/{product}', [ProductWebController::class, 'destroy'])->name('destroy');
+        Route::post('/{product}/add-stock', [ProductWebController::class, 'addStock'])->name('addStock');
     });
 
     Route::prefix('envios')->name('web.shipments.')->group(function (): void {
@@ -46,6 +51,26 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/{shipment}/imprimir', [ShipmentWebController::class, 'print'])->name('print');
         Route::get('/{shipment}', [ShipmentWebController::class, 'show'])->name('show');
         Route::middleware('admin')->delete('/{shipment}', [ShipmentWebController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('facturas')->name('web.invoices.')->group(function (): void {
+        Route::get('/', [InvoiceWebController::class, 'index'])->name('index');
+        Route::get('/crear', [InvoiceWebController::class, 'create'])->name('create');
+        Route::post('/', [InvoiceWebController::class, 'store'])->name('store');
+        Route::get('/{invoice}/imprimir', [InvoiceWebController::class, 'print'])->whereNumber('invoice')->name('print');
+        Route::get('/{invoice}/pdf', [InvoiceWebController::class, 'pdf'])->whereNumber('invoice')->name('pdf');
+        Route::get('/{invoice}', [InvoiceWebController::class, 'show'])->whereNumber('invoice')->name('show');
+        Route::delete('/{invoice}', [InvoiceWebController::class, 'destroy'])->whereNumber('invoice')->name('destroy');
+    });
+
+    Route::prefix('egresos')->name('web.egresos.')->group(function (): void {
+        Route::get('/', [EgresoWebController::class, 'index'])->name('index');
+        Route::get('/crear', [EgresoWebController::class, 'create'])->name('create');
+        Route::post('/', [EgresoWebController::class, 'store'])->name('store');
+        Route::get('/{egreso}/editar', [EgresoWebController::class, 'edit'])->name('edit');
+        Route::put('/{egreso}', [EgresoWebController::class, 'update'])->name('update');
+        Route::get('/{egreso}', [EgresoWebController::class, 'show'])->name('show');
+        Route::delete('/{egreso}', [EgresoWebController::class, 'destroy'])->name('destroy');
     });
 
     Route::middleware('admin')->prefix('usuarios')->name('web.users.')->group(function (): void {
