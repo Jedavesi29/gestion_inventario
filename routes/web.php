@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Web\ClientWebController;
 use App\Http\Controllers\Web\DashboardController;
+use App\Http\Controllers\Web\EmpresaController;
 use App\Http\Controllers\Web\EgresoWebController;
 use App\Http\Controllers\Web\InvoiceWebController;
 use App\Http\Controllers\Web\MovementNoteWebController;
@@ -71,6 +72,11 @@ Route::middleware('auth')->group(function (): void {
         Route::put('/{egreso}', [EgresoWebController::class, 'update'])->name('update');
         Route::get('/{egreso}', [EgresoWebController::class, 'show'])->name('show');
         Route::delete('/{egreso}', [EgresoWebController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::middleware('admin')->prefix('configuracion/empresa')->name('web.company.')->group(function (): void {
+        Route::get('/', [EmpresaController::class, 'edit'])->name('edit');
+        Route::put('/', [EmpresaController::class, 'update'])->name('update');
     });
 
     Route::middleware('admin')->prefix('usuarios')->name('web.users.')->group(function (): void {

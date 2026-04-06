@@ -24,6 +24,29 @@
             color: #4b5563;
         }
 
+        .company-head {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+
+        .company-logo {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 6px;
+            background: #fff;
+        }
+
+        .company-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -71,8 +94,29 @@
     </style>
 </head>
 <body>
+    @if ($empresa)
+        <div class="company-head">
+            @if ($empresa->logo)
+                <img class="company-logo" src="{{ asset($empresa->logo) }}" alt="Logo empresa">
+            @endif
+            <div>
+                <div class="company-name">{{ $empresa->razon_social }}</div>
+                <div>NIT: {{ $empresa->nit }}</div>
+                <div>Propietario: {{ $empresa->nombre_propietario }}</div>
+                <div>Celular: {{ $empresa->celular }}</div>
+                <div>Correo: {{ $empresa->correo }}</div>
+            </div>
+        </div>
+    @endif
+
     <h1>Envio {{ $shipment->ticket_number }}</h1>
-    <p class="meta">Fecha: {{ $shipment->sent_at?->format('Y-m-d H:i') }} | Cliente: {{ $shipment->client?->name ?: 'Sin cliente' }} | Registrado por: {{ $shipment->user?->name ?: 'Desconocido' }}</p>
+    <div class="meta">
+        <div>Cliente: {{ $shipment->client?->name ?: 'Sin cliente' }}</div>
+        <div>Telefono: {{ $shipment->client?->phone ?: 'No registrado' }}</div>
+        <div>Correo: {{ $shipment->client?->email ?: 'No registrado' }}</div>
+        <div>Fecha: {{ $shipment->sent_at?->format('Y-m-d H:i') }}</div>
+        <div>Registrado por: {{ $shipment->user?->name ?: 'Desconocido' }}</div>
+    </div>
 
     <table>
         <thead>

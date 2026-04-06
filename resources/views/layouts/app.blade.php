@@ -55,6 +55,9 @@
         }
 
         .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
             font-size: 1.1rem;
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -63,6 +66,16 @@
         .brand small {
             color: var(--accent);
             font-weight: 700;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 0.25rem;
         }
 
         .nav {
@@ -445,7 +458,15 @@
 <body>
 <header class="topbar">
     <div class="topbar-inner">
-        <div class="brand">JedaStudio <small>Inventario</small></div>
+        <div class="brand">
+            @if ($empresa?->logo)
+                <img class="brand-logo" src="{{ asset($empresa->logo) }}" alt="Logo empresa">
+            @endif
+            <div>
+                <div>{{ $empresa?->razon_social ?: 'JedaStudio' }}</div>
+                <small>{{ $empresa?->nit ? 'NIT ' . $empresa->nit : 'Inventario' }}</small>
+            </div>
+        </div>
         <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">
             <span class="nav-toggle-line"></span>
             <span class="nav-toggle-line"></span>
@@ -460,6 +481,7 @@
                 <a href="{{ route('web.invoices.index') }}">Facturacion</a>
                 <a href="{{ route('web.egresos.index') }}">Egresos</a>
                 @if (auth()->user()?->isAdmin())
+                    <a href="{{ route('web.company.edit') }}">Empresa</a>
                     <a href="{{ route('web.users.index') }}">Usuarios</a>
                 @endif
                 <span class="tag">{{ auth()->user()?->name }}</span>

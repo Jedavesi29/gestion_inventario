@@ -7,6 +7,10 @@
         body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #111827; }
         h1 { margin: 0 0 8px; }
         .meta { margin-bottom: 12px; color: #4b5563; }
+        .company { width: 100%; margin-bottom: 16px; }
+        .company td { border: none; padding: 0; vertical-align: top; }
+        .company-logo { width: 110px; height: 110px; object-fit: contain; }
+        .company-name { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
         table { width: 100%; border-collapse: collapse; margin-top: 8px; }
         th, td { border: 1px solid #d1d5db; padding: 6px; text-align: left; }
         th { background: #f3f4f6; }
@@ -16,8 +20,32 @@
     </style>
 </head>
 <body>
+    @if ($empresa)
+        <table class="company">
+            <tr>
+                <td style="width: 120px;">
+                    @if ($empresa->logo && file_exists(public_path($empresa->logo)))
+                        <img class="company-logo" src="{{ public_path($empresa->logo) }}" alt="Logo empresa">
+                    @endif
+                </td>
+                <td>
+                    <div class="company-name">{{ $empresa->razon_social }}</div>
+                    <div>NIT: {{ $empresa->nit }}</div>
+                    <div>Propietario: {{ $empresa->nombre_propietario }}</div>
+                    <div>Celular: {{ $empresa->celular }}</div>
+                    <div>Correo: {{ $empresa->correo }}</div>
+                </td>
+            </tr>
+        </table>
+    @endif
+
     <h1>Factura {{ $invoice->consecutive }}</h1>
-    <p class="meta">Cliente: {{ $invoice->client?->name }} | Fecha: {{ $invoice->invoice_date?->format('Y-m-d H:i') }}</p>
+    <div class="meta">
+        <div>Cliente: {{ $invoice->client?->name ?: 'Sin cliente' }}</div>
+        <div>Telefono: {{ $invoice->client?->phone ?: 'No registrado' }}</div>
+        <div>Correo: {{ $invoice->client?->email ?: 'No registrado' }}</div>
+        <div>Fecha: {{ $invoice->invoice_date?->format('Y-m-d H:i') }}</div>
+    </div>
 
     <table>
         <thead>
