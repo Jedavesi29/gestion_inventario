@@ -16,6 +16,7 @@ class UpsertEmpresaRequest extends FormRequest
     public function rules(): array
     {
         $logoRules = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
+        $faviconRules = ['nullable', 'file', 'extensions:ico', 'max:1024'];
 
         if (Schema::hasTable('empresa') && Empresa::query()->doesntExist()) {
             array_unshift($logoRules, 'required');
@@ -28,6 +29,15 @@ class UpsertEmpresaRequest extends FormRequest
             'celular' => ['required', 'string', 'max:30'],
             'correo' => ['required', 'email', 'max:255'],
             'logo' => $logoRules,
+            'favicon' => $faviconRules,
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'favicon.extensions' => 'El favicon debe ser un archivo con extensión .ico.',
+            'favicon.max' => 'El favicon no puede superar 1 MB.',
         ];
     }
 }

@@ -37,6 +37,11 @@ class EmpresaController extends Controller
             $this->deleteLogoIfLocal($empresa->logo);
         }
 
+        if ($request->hasFile('favicon')) {
+            $payload['favicon'] = $this->storeFavicon($request->file('favicon'));
+            $this->deleteLogoIfLocal($empresa->favicon);
+        }
+
         $empresa->fill($payload);
         $empresa->save();
 
@@ -60,6 +65,21 @@ class EmpresaController extends Controller
         $file->move($directory, $filename);
 
         return 'uploads/logo/' . $filename;
+    }
+
+    private function storeFavicon(?UploadedFile $file): ?string
+    {
+        if ($file === null) {
+            return null;
+        }
+
+        $directory = public_path('uploads/favicon');
+        File::ensureDirectoryExists($directory);
+
+        $filename = sprintf('%s_%s.%s', now()->format('YmdHis'), Str::uuid()->toString(), $file->getClientOriginalExtension());
+        $file->move($directory, $filename);
+
+        return 'uploads/favicon/' . $filename;
     }
 
     private function deleteLogoIfLocal(?string $path): void

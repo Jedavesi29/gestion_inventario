@@ -15,5 +15,6 @@ class Empresa extends Model
         'celular',
         'correo',
         'logo',
+        'favicon',
     ];
 }

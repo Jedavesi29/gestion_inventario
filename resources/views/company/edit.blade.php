@@ -59,12 +59,30 @@
                     @enderror
                     <p class="muted" style="margin:0.4rem 0 0;">Se guardará en la carpeta pública del sistema como `uploads/logo`.</p>
                 </div>
+                <div>
+                    <label for="favicon">Favicon (.ico)</label>
+                    <input type="file" id="favicon" name="favicon" accept=".ico,image/x-icon">
+                    @error('favicon')
+                        <p class="error">{{ $message }}</p>
+                    @enderror
+                    <p class="muted" style="margin:0.4rem 0 0;">Solo se permite .ico (máximo 1MB). Se guardará en `uploads/favicon`.</p>
+                </div>
             </div>
 
             @if ($empresa?->logo)
                 <div style="margin-top:1rem;">
                     <p style="margin:0 0 0.5rem; font-weight:700;">Logo actual</p>
                     <img src="{{ asset($empresa->logo) }}" alt="Logo de la empresa" style="max-height:110px; max-width:220px; object-fit:contain; border:1px solid #d1d5db; border-radius:12px; padding:0.6rem; background:#fff;">
+                </div>
+            @endif
+
+            @if ($empresa?->favicon)
+                <div style="margin-top:1rem;">
+                    <p style="margin:0 0 0.5rem; font-weight:700;">Favicon actual</p>
+                    <div style="display:flex; align-items:center; gap:0.7rem;">
+                        <img src="{{ asset($empresa->favicon) }}" alt="Favicon de la empresa" style="width:32px; height:32px; border:1px solid #d1d5db; border-radius:8px; padding:0.25rem; background:#fff;">
+                        <a class="btn btn-secondary" href="{{ asset($empresa->favicon) }}" target="_blank" rel="noopener">Ver archivo</a>
+                    </div>
                 </div>
             @endif
 
