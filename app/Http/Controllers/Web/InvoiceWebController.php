@@ -12,6 +12,7 @@ use App\Modules\Facturacion\Services\InvoiceService;
 use App\Modules\Inventario\Models\Product;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
@@ -24,7 +25,14 @@ class InvoiceWebController extends Controller
     public function index(): View
     {
         return view('invoices.index', [
-            'invoices' => $this->invoiceService->paginate(100),
+            'invoices' => $this->invoiceService->paginateCurrentMonth(100),
+        ]);
+    }
+
+    public function history(): View
+    {
+        return view('invoices.history', [
+            'invoices' => $this->invoiceService->all(),
         ]);
     }
 
@@ -102,6 +110,17 @@ class InvoiceWebController extends Controller
         $this->invoiceService->delete($invoice);
 
         return redirect()->route('web.invoices.index')->with('success', 'Factura eliminada correctamente.');
+    }
+
+    public function updatePaymentStatus(Request $request, Invoice $invoice): RedirectResponse
+    {
+        $validated = $request->validate([
+            'payment_status' => ['required', 'in:S,N'],
+        ]);
+
+        $this->invoiceService->updatePaymentStatus($invoice, $validated['payment_status']);
+
+        return back()->with('success', 'Estado de pago actualizado correctamente.');
     }
 
     public function validatePublic(string $hash): View

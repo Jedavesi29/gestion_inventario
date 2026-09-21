@@ -22,6 +22,16 @@ class InvoiceService
         return $this->invoiceRepository->paginate($perPage);
     }
 
+    public function paginateCurrentMonth(int $perPage = 15): LengthAwarePaginator
+    {
+        return $this->invoiceRepository->paginateCurrentMonth($perPage);
+    }
+
+    public function all(): Collection
+    {
+        return $this->invoiceRepository->all();
+    }
+
     public function findForShow(int $id): Invoice
     {
         return $this->invoiceRepository->findForShow($id);
@@ -85,6 +95,15 @@ class InvoiceService
     public function delete(Invoice $invoice): void
     {
         $this->invoiceRepository->delete($invoice);
+    }
+
+    public function updatePaymentStatus(Invoice $invoice, string $paymentStatus): Invoice
+    {
+        return $this->invoiceRepository->updatePaymentStatus(
+            $invoice,
+            $paymentStatus,
+            now(),
+        );
     }
 
     private function nextConsecutive(): string

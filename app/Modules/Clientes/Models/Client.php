@@ -3,6 +3,7 @@
 namespace App\Modules\Clientes\Models;
 
 use App\Modules\Envios\Models\Shipment;
+use App\Modules\Facturacion\Models\Invoice;
 use App\Modules\Notas\Models\MovementNote;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,6 +31,11 @@ class Client extends Model
     public function shipments(): HasMany
     {
         return $this->hasMany(Shipment::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
     }
 
     public function getBalanceAttribute(): float

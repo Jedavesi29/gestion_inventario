@@ -46,7 +46,10 @@ class ClientWebController extends Controller
 
     public function show(Client $client): View
     {
-        $client->load(['movementNotes' => fn ($query) => $query->latest('movement_date')]);
+        $client->load([
+            'movementNotes' => fn ($query) => $query->latest('movement_date'),
+            'invoices' => fn ($query) => $query->latest('invoice_date')->latest('id'),
+        ]);
 
         return view('clients.show', [
             'client' => $client,

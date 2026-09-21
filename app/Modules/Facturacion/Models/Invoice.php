@@ -20,12 +20,15 @@ class Invoice extends Model
         'total',
         'consecutive',
         'qr_hash',
+        'payment_status',
+        'payment_status_updated_at',
     ];
 
     protected function casts(): array
     {
         return [
             'invoice_date' => 'datetime',
+            'payment_status_updated_at' => 'datetime',
             'total' => 'decimal:2',
         ];
     }

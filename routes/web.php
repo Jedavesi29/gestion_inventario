@@ -56,11 +56,13 @@ Route::middleware('auth')->group(function (): void {
 
     Route::prefix('facturas')->name('web.invoices.')->group(function (): void {
         Route::get('/', [InvoiceWebController::class, 'index'])->name('index');
+        Route::get('/historial', [InvoiceWebController::class, 'history'])->name('history');
         Route::get('/crear', [InvoiceWebController::class, 'create'])->name('create');
         Route::post('/', [InvoiceWebController::class, 'store'])->name('store');
         Route::get('/{invoice}/imprimir', [InvoiceWebController::class, 'print'])->whereNumber('invoice')->name('print');
         Route::get('/{invoice}/pdf', [InvoiceWebController::class, 'pdf'])->whereNumber('invoice')->name('pdf');
         Route::get('/{invoice}', [InvoiceWebController::class, 'show'])->whereNumber('invoice')->name('show');
+        Route::patch('/{invoice}/estado-pago', [InvoiceWebController::class, 'updatePaymentStatus'])->whereNumber('invoice')->name('payment-status');
         Route::delete('/{invoice}', [InvoiceWebController::class, 'destroy'])->whereNumber('invoice')->name('destroy');
     });
 
